@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Детекція дорожніх знаків — YOLOv8n</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <h1>Детекція дорожніх знаків (YOLOv8 fine-tuned)</h1>
+      <p class="subtitle">
+        Веб-вітрина результатів донавчання YOLOv8n на датасеті дорожніх знаків (10 класів).
+      </p>
+    </header>
+
+    <section class="metrics-grid" aria-label="Метрики моделі">
+      <article class="card">
+        <h2>mAP50</h2>
+        <p class="value">0.992</p>
+        <span>Валідація на Tesla T4</span>
+      </article>
+      <article class="card">
+        <h2>mAP50-95</h2>
+        <p class="value">0.851</p>
+        <span>Точність меж боксів</span>
+      </article>
+      <article class="card">
+        <h2>Інференс</h2>
+        <p class="value">~5.4 ms</p>
+        <span>На зображення (640px)</span>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Класи та інтерактивний фільтр</h2>
+        <input id="searchInput" type="search" placeholder="Пошук класу (наприклад, limit60 або turn)..." />
+      </div>
+      <div id="classesList" class="chips"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Візуалізація результатів валідації</h2>
+      <div class="gallery">
+        <figure>
+          <img src="../results/val_batch0_pred.jpg" alt="Передбачення моделі на валідаційному батчі" />
+          <figcaption>val_batch0_pred.jpg</figcaption>
+        </figure>
+        <figure>
+          <img src="../results/confusion_matrix_normalized.svg" alt="Нормалізована матриця плутанини" />
+          <figcaption>confusion_matrix_normalized.svg</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Швидка перевірка (клієнтський перегляд)</h2>
+      <p class="muted">
+        GitHub Pages не запускає серверний PyTorch, тому тут можна перевірити файл зображення, поріг conf і відкрити демо в Colab / Gradio.
+      </p>
+      <div class="controls">
+        <label class="file-btn">
+          Обрати фото
+          <input id="fileInput" type="file" accept="image/*" hidden />
+        </label>
+        <label class="slider-wrap">
+          Поріг conf: <strong id="confValue">0.35</strong>
+          <input id="confRange" type="range" min="0.1" max="0.9" step="0.05" value="0.35" />
+        </label>
+      </div>
+      <div id="previewBox" class="preview-box hidden">
+        <img id="previewImg" alt="Попередній перегляд" />
+        <p id="fileMeta" class="muted"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
