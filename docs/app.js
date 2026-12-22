@@ -11,6 +11,8 @@ const CLASSES = [
   "not_u_turn_right"
 ];
 
+const GRADIO_DEMO_URL = "https://03b1f74bc51fae4d9b.gradio.live";
+
 const classesList = document.getElementById("classesList");
 const searchInput = document.getElementById("searchInput");
 const fileInput = document.getElementById("fileInput");
@@ -19,6 +21,11 @@ const previewImg = document.getElementById("previewImg");
 const fileMeta = document.getElementById("fileMeta");
 const confRange = document.getElementById("confRange");
 const confValue = document.getElementById("confValue");
+const gradioLink = document.getElementById("gradioLink");
+
+if (gradioLink) {
+  gradioLink.href = GRADIO_DEMO_URL;
+}
 
 function renderClasses(filterText) {
   const query = (filterText || "").trim().toLowerCase();
