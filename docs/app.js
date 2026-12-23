@@ -11,7 +11,7 @@ const CLASSES = [
   "not_u_turn_right"
 ];
 
-const GRADIO_DEMO_URL = "https://ff33edd18d700bdcc1.gradio.live";
+const GRADIO_DEMO_URL = "https://5426347cbb662dbdd5.gradio.live";
 
 const classesList = document.getElementById("classesList");
 const searchInput = document.getElementById("searchInput");
